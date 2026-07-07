@@ -1,0 +1,69 @@
+#include "inc/TM4C123GH6PM.h"
+#include <stdint.h>
+void DelayMs(uint32_t ms);
+
+int main(void)
+{
+    // 1. ʹ�� GPIOF ʱ��
+    SYSCTL->RCGCGPIO |= 0x20;
+
+    // �ȴ�ʱ���ȶ�
+    while((SYSCTL->PRGPIO & 0x20) == 0);
+
+    // 2. ���� PF0
+    GPIOF->LOCK = 0x4C4F434B;
+    GPIOF->CR |= 0x01;
+
+    // 3. ���� PF1 Ϊ�����LED��
+    GPIOF->DIR |= (1 << 1);
+    GPIOF->DEN |= (1 << 1);
+
+    // 4. ���� PF0 Ϊ���루������
+    GPIOF->DIR &= ~(1 << 0);
+    GPIOF->DEN |= (1 << 0);
+    GPIOF->PUR |= (1 << 0);
+
+    int led_state = 0;
+
+    while(1)
+    {
+        // �������£�PF0=0��
+        if((GPIOF->DATA & (1 << 0)) == 0)
+        {
+            // ���� 1 ��
+            DelayMs(1000);
+
+            // �ٴ�ȷ����Ȼ����
+            if((GPIOF->DATA & (1 << 0)) == 0)
+            {
+                // LED ״̬��ת
+                led_state = !led_state;
+
+                if(led_state)
+                {
+                    GPIOF->DATA |= (1 << 1);   // ���� LED
+                }
+                else
+                {
+                    GPIOF->DATA &= ~(1 << 1);  // Ϩ�� LED
+                }
+
+                // �ȴ������ͷţ���ֹ��������
+                while((GPIOF->DATA & (1 << 0)) == 0);
+            }
+        }
+    }
+}
+
+// ����ʱ����
+void DelayMs(uint32_t ms)
+{
+    uint32_t i, j;
+
+    for(i = 0; i < ms; i++)
+    {
+        for(j = 0; j < 16000; j++)
+        {
+        }
+    }
+}

@@ -1,0 +1,24 @@
+# CCS / Eclipse workspace metadata generated locally
+*.launch
+.metadata/
+.jxbrowser-data/
+
+# CCS build outputs
+Debug/
+Release/
+*.obj
+*.out
+*.bin
+*.map
+*.d
+*.d_raw
+*_linkInfo.xml
+ccsObjs.opt
+
+# Temporary files
+*.tmp
+*.bak
+~$*
+Thumbs.db
+.DS_Store
+
